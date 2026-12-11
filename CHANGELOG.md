@@ -8,6 +8,11 @@ workflow users rely on or the name under which the skill is installed.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-11
+
+### Changed
+- Example prompts now name the skill (`real-data-dashboard-builder`) so Assist uses it. README and project page updated together.
+
 ## [0.1.1] - 2026-12-11
 
 ### Added

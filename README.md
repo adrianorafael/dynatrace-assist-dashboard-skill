@@ -30,7 +30,7 @@ environment, and nothing is fabricated.
 | **What it produces** | One dashboard per conversation turn, named `dashboard-<objective>-by-assist` (e.g. `dashboard-kubernetes-by-assist`), as a version-21 dashboard JSON. |
 | **What it does not do** | It does not save anything in the environment. Assist's platform access is read-only, so you import the JSON yourself (two ways, below). |
 | **License** | [MIT](LICENSE): free to use, copy, modify and share. |
-| **Current version** | `0.1.1` (see [CHANGELOG](CHANGELOG.md)) |
+| **Current version** | `0.1.2` (see [CHANGELOG](CHANGELOG.md)) |
 
 ### How it works, step by step
 
@@ -91,21 +91,21 @@ you upload a new version, remove or update the previous skill first.
 
 ## Using it
 
-Open Dynatrace Assist and ask in any language. Assist answers in the language you write in; dashboard names and
+Open Dynatrace Assist and ask in any language. Naming the skill in the prompt, as below, makes sure Assist uses it. Assist answers in the language you write in; dashboard names and
 tile titles are in English so that global teams can share them.
 
 ### Example prompts
 
 | Goal | Prompt |
 |---|---|
-| **Databases** | `Create a dashboard for the databases monitored in this tenant.` |
-| **Infrastructure, no plan review** | `Build an infrastructure dashboard with hosts, disks and processes. Create it directly, no plan review.` |
-| **Kubernetes, plan first** | `I need a Kubernetes dashboard. Show me the plan first.` |
-| **Logs** | `Create a logs dashboard focused on errors by host and by source.` |
-| **Frontends** | `Build a dashboard for my web frontends: traffic, errors and Web Vitals.` |
-| **Security** | `Create a vulnerabilities dashboard: open findings by severity and the most affected entities.` |
-| **Overall view** | `Build an overall cockpit dashboard for this environment.` |
-| **Not sure where to start** | `What dashboards can you build from the data in this environment?` |
+| **Databases** | `Use the skill real-data-dashboard-builder and create a dashboard for the databases monitored in this tenant.` |
+| **Infrastructure, no plan review** | `Build an infrastructure dashboard using the skill real-data-dashboard-builder with hosts, disks and processes. Create it directly, no plan review.` |
+| **Kubernetes, plan first** | `Use the skill real-data-dashboard-builder to build a Kubernetes dashboard. Show me the plan first.` |
+| **Logs** | `Use the skill real-data-dashboard-builder to create a logs dashboard focused on errors by host and by source.` |
+| **Frontends** | `Use the skill real-data-dashboard-builder to build a dashboard for my web frontends: traffic, errors and Web Vitals.` |
+| **Security** | `Use the skill real-data-dashboard-builder to create a vulnerabilities dashboard: open findings by severity and the most affected entities.` |
+| **Overall view** | `Use the skill real-data-dashboard-builder to build an overall cockpit dashboard for this environment.` |
+| **Not sure where to start** | `What dashboards can real-data-dashboard-builder skill build from the data in this environment?` |
 
 Tips:
 - Say **"create it directly"** to skip the plan review, or **"show me the plan first"** to approve the tiles before the
