@@ -145,6 +145,7 @@
     <div class="nav-links">
       <a href="#what">What it is</a>
       <a href="#how">How it works</a>
+      <a href="#prompts">Try it</a>
       <a href="#guardrails">Guardrails</a>
       <a href="#cost">Query Cost</a>
       <a href="#start">Quick Start</a>
@@ -156,7 +157,7 @@
 
 <header class="hero">
   <div class="wrap hero-inner">
-    <span class="eyebrow">Dynatrace Assist skill · via the Knowledge Base · v0.1.0</span>
+    <span class="eyebrow">Dynatrace Assist skill · via the Knowledge Base · v0.1.1</span>
     <h1>Real-data Dashboard Builder <span class="grad">for Dynatrace</span></h1>
     <p class="subtitle">Ask Dynatrace Assist for a dashboard. It scans your environment, plans one dashboard at a time,
       validates every query on a 30-minute window and hands back the JSON, with a report of how much data it will scan.</p>
@@ -217,6 +218,31 @@
       <div class="beh"><h3>3 · Build</h3><p>Every tile query runs with <i>Run query</i> on a 30-minute window. Tiles without data are dropped and reported. Settings are copied from the catalog.</p></div>
       <div class="beh b-green"><h3>4 · Deliver</h3><p>Summary with real findings, the whole JSON in one block, two import options, the consumption report. Then it asks which dashboard comes next.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="prompts">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Try it</span><h2>Example prompts</h2>
+      <p>Open Dynatrace Assist and ask in any language. Copy one of these to start.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Goal</th><th>Prompt</th></tr></thead>
+        <tbody>
+          <tr><td><b>Databases</b></td><td><code>Create a dashboard for the databases monitored in this tenant.</code></td></tr>
+          <tr><td><b>Infrastructure</b>, no plan review</td><td><code>Build an infrastructure dashboard with hosts, disks and processes. Create it directly, no plan review.</code></td></tr>
+          <tr><td><b>Kubernetes</b>, plan first</td><td><code>I need a Kubernetes dashboard. Show me the plan first.</code></td></tr>
+          <tr><td><b>Logs</b></td><td><code>Create a logs dashboard focused on errors by host and by source.</code></td></tr>
+          <tr><td><b>Frontends</b></td><td><code>Build a dashboard for my web frontends: traffic, errors and Web Vitals.</code></td></tr>
+          <tr><td><b>Security</b></td><td><code>Create a vulnerabilities dashboard: open findings by severity and the most affected entities.</code></td></tr>
+          <tr><td><b>Overall view</b></td><td><code>Build an overall cockpit dashboard for this environment.</code></td></tr>
+          <tr><td><b>Not sure where to start</b></td><td><code>What dashboards can you build from the data in this environment?</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">Say <b>"create it directly"</b> to skip the plan review, or <b>"show me the plan first"</b> to approve the tiles before the JSON is generated.
+      One dashboard per turn: when you ask for several, the skill starts with the first. After the JSON, reply with an adjustment or the name of the next dashboard.
+      If the first consumption report is partial, ask for <b>"consumption report"</b> again a minute later.</div>
   </div>
 </section>
 

@@ -30,7 +30,7 @@ environment, and nothing is fabricated.
 | **What it produces** | One dashboard per conversation turn, named `dashboard-<objective>-by-assist` (e.g. `dashboard-kubernetes-by-assist`), as a version-21 dashboard JSON. |
 | **What it does not do** | It does not save anything in the environment. Assist's platform access is read-only, so you import the JSON yourself (two ways, below). |
 | **License** | [MIT](LICENSE): free to use, copy, modify and share. |
-| **Current version** | `0.1.0` (see [CHANGELOG](CHANGELOG.md)) |
+| **Current version** | `0.1.1` (see [CHANGELOG](CHANGELOG.md)) |
 
 ### How it works, step by step
 
@@ -91,14 +91,29 @@ you upload a new version, remove or update the previous skill first.
 
 ## Using it
 
-Open Dynatrace Assist and ask in any language, for example:
+Open Dynatrace Assist and ask in any language. Assist answers in the language you write in; dashboard names and
+tile titles are in English so that global teams can share them.
 
-- "Build an infrastructure dashboard from the data in this environment."
-- "I need a Kubernetes dashboard. Create it directly, no plan review."
-- "What dashboards can you build here?"
+### Example prompts
 
-Assist answers in the language you write in. Dashboard names and tile titles are in English so that global teams
-can share them.
+| Goal | Prompt |
+|---|---|
+| **Databases** | `Create a dashboard for the databases monitored in this tenant.` |
+| **Infrastructure, no plan review** | `Build an infrastructure dashboard with hosts, disks and processes. Create it directly, no plan review.` |
+| **Kubernetes, plan first** | `I need a Kubernetes dashboard. Show me the plan first.` |
+| **Logs** | `Create a logs dashboard focused on errors by host and by source.` |
+| **Frontends** | `Build a dashboard for my web frontends: traffic, errors and Web Vitals.` |
+| **Security** | `Create a vulnerabilities dashboard: open findings by severity and the most affected entities.` |
+| **Overall view** | `Build an overall cockpit dashboard for this environment.` |
+| **Not sure where to start** | `What dashboards can you build from the data in this environment?` |
+
+Tips:
+- Say **"create it directly"** to skip the plan review, or **"show me the plan first"** to approve the tiles before the
+  JSON is generated. If you say neither, the skill asks.
+- The skill builds **one dashboard per turn**. When you ask for several, it proposes an order and starts with the first.
+- After the JSON, reply with an adjustment ("replace the logs tile with a metric", "add a table of the slowest
+  endpoints") or with the name of the next dashboard.
+- Ask **"consumption report"** again a minute later if the first report came back partial.
 
 ## Importing the generated dashboard
 
